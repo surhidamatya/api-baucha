@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: api-baucha-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - ENV=production
+      - API_BASE_URL=${API_BASE_URL:-{{baseUrl}}}
+      - CACHE_DURATION=${CACHE_DURATION:-3600}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - JWT_SECRET=${JWT_SECRET:-change-this-secret}
+      - CORS_ORIGINS=http://localhost:3000,http://frontend:3000
+      - MICROSERVICES_CONFIG_PATH=./configs/microservices.json
+    volumes:
+      - backend-logs:/app/logs
+    networks:
+      - api-baucha-network
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/api/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - NEXT_PUBLIC_API_URL=http://backend:8080
+        - NEXT_PUBLIC_APP_NAME=API Baucha
+    container_name: api-baucha-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=http://localhost:8080
+      - NEXT_PUBLIC_APP_NAME=API Baucha
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - api-baucha-network
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+networks:
+  api-baucha-network:
+    driver: bridge
+
+volumes:
+  backend-logs:
+    driver: local

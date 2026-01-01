@@ -1,0 +1,44 @@
+{
+  "services": [
+    {
+      "name": "Authentication Service",
+      "description": "Handles user authentication, login, and token management",
+      "swaggerUrl": "${API_BASE_URL}/auth/api/v1/v3/api-docs",
+      "enabled": true,
+      "group": "Core Services"
+    },
+    {
+      "name": "Account Service",
+      "description": "Account management and settings",
+      "swaggerUrl": "${API_BASE_URL}/account-service/api/v1/v3/api-docs",
+      "enabled": true,
+      "group": "Core Services"
+    },
+    {
+      "name": "Transaction Service",
+      "description": "Manages financial transactions and payment processing",
+      "swaggerUrl": "${API_BASE_URL}/transaction-service/api/v1/v3/api-docs",
+      "enabled": false,
+      "group": "Core Services"
+    },
+    {
+      "name": "User Data Service",
+      "description": "User profile and data management",
+      "swaggerUrl": "${API_BASE_URL}/userdata/api/v1/v3/api-docs",
+      "enabled": true,
+      "group": "Core Services"
+    },
+    {
+      "name": "Coupon Service",
+      "description": "Coupon and promotion management",
+      "swaggerUrl": "${API_BASE_URL}/couponcode-service/api/v1/v3/api-docs",
+      "enabled": false,
+      "group": "Marketing"
+    }
+  ],
+  "fetchOptions": {
+    "timeout": 15000,
+    "cache": true,
+    "cacheDuration": 3600000
+  }
+}

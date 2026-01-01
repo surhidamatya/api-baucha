@@ -1,0 +1,79 @@
+# Ignore all markdown files
+*.md
+
+# Except specific README files
+!README.md
+!backend/README.md
+!frontend/README.md
+
+# Backend
+backend/bin/
+backend/logs/
+backend/*.log
+backend/api-server
+backend/tmp/
+
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/dist/
+frontend/.turbo/
+frontend/.vercel/
+frontend/*.tsbuildinfo
+frontend/bun.lockb
+frontend/logs/
+
+# Environment files
+.env.local
+.env.*.local
+.env.production
+.env.development
+
+# Keep .env.example files
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# Docker
+docker-compose.override.yml
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Testing
+coverage/
+*.coverage
+.nyc_output/
+.pytest_cache/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
